@@ -84,7 +84,7 @@ def main():
         pythoncom.PumpWaitingMessages()
         jobs = sorted(queue_dir.glob("*.job.json"))
         for jf in jobs:
-            res_file = jf.with_suffix(".done.json")
+            res_file = Path(str(jf).replace(".job.json", ".done.json"))
             try:
                 spec = json.loads(jf.read_text(encoding="utf-8"))
                 t0 = time.perf_counter()

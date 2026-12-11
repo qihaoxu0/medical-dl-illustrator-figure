@@ -10,6 +10,9 @@
 
 - **100% 原生可编辑 `.ai` 文档**：所有图形按 `00_Canvas` $\to$ `05_Text` 语义分层并编组（`GroupItem`），全部公式与标签均为原生可编辑 `TextFrame`（采用单文本框字符级 `baselineShift` 真上下标，绝不拆碎公式，也绝非位图套壳）。
 - **跨 WindowStation 自愈 COM 桥接守护进程**：内置 `scripts/ai_com_daemon.py` 与 `scripts/ai_submit.py`，解决 Agent 沙箱非交互式 WindowStation 与桌面 `Illustrator.exe` 单例互斥锁（`0x80080005` / `MK_E_UNAVAILABLE`）冲突，单张多面板矢量图平均渲染耗时 `2.5–6.5 s`。
+- **双模式架构制图（纯矢量顶会风 + Nano Banana 局部 3D 立体资产混合风）**：
+  - **纯矢量模式**：完全由 ExtendScript 代码绘制梯形、3D 等轴特征金字塔与算子电路（适合严禁 AI 图像元素的期刊）。
+  - **混合立体模式（Hybrid 3D）**：调用生图模型仅生成 **2–3 个零文字局部 3D 科研组件**（如 3D 半透明器官体素体、量子布洛赫球晶格、3D 光学分束棱镜），经 `scripts/clean_3d_icon_asset.py` 四连通边界抗锯齿去底并匹配卡片底色后无边框嵌入 Illustrator，同时保留 **100% 真实实验切片、精确数值矩阵与原生可编辑矢量公式**。
 - **真实科研数据与医学切片驱动**：内置 `scripts/clean_radiology_crop.py`（基于图像边界四连通 BFS 将 MRI/CT 外部灰底安全转换为 `#0D131F` 深色放射学方形图版，绝不改动脑组织内部像素）。
 - **强制闭环视觉审计（Stage-5 Visual Critic）**：每次导出高清 `.png` 后自动逐像素核查缺字框（`[X]`）、连线穿字、放大锥压字、图例遮挡与表图数值一致性。
 
@@ -73,6 +76,7 @@ git clone https://github.com/qihaoxu0/medical-dl-illustrator-figure.git "$env:US
   - `ai_submit.py`：`.jsx` 渲染任务队列提交工具（支持 CLI 与 Python 导入）。
   - `ai_jsx_lib.py`：`AISceneBuilder` 核心矢量原语库（`cuboid_3d`、`trapezoid`、`flame_icon`、`snowflake_icon`、`op_node`、`block_arrow`、`zoom_cone`、`density_curve`、`placed_image`、`rich_text`、`arrow`、`marker`）。
   - `clean_radiology_crop.py`：放射学切片外部背景深色化与 `1:1` 居中裁剪工具。
+  - `clean_3d_icon_asset.py`：无字 3D 局部立体视觉资产四连通抗锯齿去底与 Illustrator 卡片底色无缝融合工具。
 - `references/`
   - `visual-grammar-cfipt-ttl-medical.md`：顶刊深度学习与医学图像框架图 8 大构图原语规范。
   - `illustrator-com-pitfalls.md`：Windows COM 隔离会话与 Illustrator ExtendScript 崩溃/缺字避坑铁律。

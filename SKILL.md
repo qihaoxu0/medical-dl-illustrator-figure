@@ -24,6 +24,7 @@ Generates **100% native, layered, grouped, editable Adobe Illustrator (`.ai`)** 
   - [ai_submit.py](./scripts/ai_submit.py): Submits `.jsx` jobs to `ai_com_daemon.py` via `--queue-dir`.
   - [ai_jsx_lib.py](./scripts/ai_jsx_lib.py): `AISceneBuilder` providing `cuboid_3d`, `trapezoid`, `flame_icon` (🔥 Learnable), `snowflake_icon` (❄️ Frozen), `op_node` (`⊕, ⊗, ©, S`), `block_arrow`, `zoom_cone`, `density_curve`, `placed_image` (with optional 3D extrusion & rounded vector clipping), `rich_text` (single-frame `baselineShift` math subscripts/superscripts), `arrow`, and `marker`.
   - [clean_radiology_crop.py](./scripts/clean_radiology_crop.py): Border-connected BFS background cleaner converting gray MRI/CT padding into crisp `1:1` deep-obsidian (`#0D131F`) radiology plates without altering interior tissue pixels.
+  - [clean_3d_icon_asset.py](./scripts/clean_3d_icon_asset.py): Border-seeded 4-connected BFS + Gaussian edge-feathering processor that strips white backgrounds from generated 3D scientific icons (preserving interior glass highlights) and composites them seamlessly onto the exact target Illustrator card hex fill.
 - **Starter Template**:
   - [build_dual_stage_framework_template.py](./examples/build_dual_stage_framework_template.py)
 
@@ -43,6 +44,10 @@ Read [visual-grammar-cfipt-ttl-medical.md](./references/visual-grammar-cfipt-ttl
 - **Two-Stage Spatial Partition**: Split framework figures into `Stage I` (white/ivory dashed frame) and `Stage II` (soft ice-blue `#F2F6FC` frame) bridged by `sc.block_arrow(...)`.
 - **Visual Primitives Over Sentences**: Replace explanatory sentences with `sc.cuboid_3d` multi-scale pyramids inside `sc.trapezoid` envelopes, `sc.flame_icon` (🔥 Learnable) vs `sc.snowflake_icon` (❄️ Frozen) corner badges, `sc.op_node` (`⊕, ⊗, ©`) circuit wires, `sc.zoom_cone` expanding key modules into warm-cream (`#FFFDF4`) / mint (`#F0FDF4`) sub-cards, real matrix heatmaps, and `sc.density_curve` threshold calibration plots.
 - **Unified Bottom Legend Bar**: Dedicate a `24–26 pt` bottom dashed legend bar so every icon/arrow style is defined once on a single baseline.
+- **Optional Hybrid 3D Visual Asset Mode (for non-Elsevier venues / Nature-style teasers)**:
+  - Never let an image generator draw the whole diagram, equations, or real data plots.
+  - Instead, generate **only 2–3 text-free, isolated 3D local visual icons** on pure `#FFFFFF` backgrounds (e.g., a 3D frosted-glass anatomical organ volume, a 3D sapphire-glass quantum Bloch sphere, or a 3D optical beam-splitter switch) with strict `ZERO text, ZERO symbols, ZERO numbers` prompts.
+  - Run [clean_3d_icon_asset.py](./scripts/clean_3d_icon_asset.py) matching `--bg` to the exact Illustrator card fill hex (`#FAFCFF`, `#F4F8FF`, `#FFFFFF`) and embed borderlessly via `sc.placed_image(..., border_color=None, border_sw=0.0, radius=0.0)`, while keeping 100% of arrows, matrices, real slices, and math formulas in native Illustrator vector layers.
 
 ### Stage 3: Launch Persistent Local Adobe Illustrator COM Daemon
 Locate a Python interpreter with `pywin32` installed (`python -c "import win32com.client"`). Resolve `<SKILL_DIR>` to the directory containing this `SKILL.md`, and start the persistent daemon **once** per session as a background daemon task:
