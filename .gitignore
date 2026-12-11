@@ -1,0 +1,19 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# Temporary COM job queue & demo outputs
+com_queue/
+*.job.json
+*.done.json
+daemon_status.json
+illustrator_demo_out/
+
+# OS / Editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
