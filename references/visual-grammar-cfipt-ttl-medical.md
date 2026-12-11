@@ -1,46 +1,46 @@
 # Top-Venue Deep Learning & Medical Imaging Framework Visual Grammar
 
-This reference distills the visual composition rules from canonical top-venue deep learning framework archetypes (dual-stage vision-language prompt adaptation `Stage I / Stage II` with zoom-cone sub-circuits, test-time adaptation / threshold calibration `Adaptation / Calibration` with inline density plots, and 3D multi-scale medical segmentation architectures in *Pattern Recognition*, *Medical Image Analysis*, *IEEE TMI/TGRS*, and *CVPR*).
+This reference distills the visual composition rules from canonical top-venue deep learning and medical image analysis framework archetypes (*Pattern Recognition*, *Medical Image Analysis*, *IEEE TMI/TGRS*, *Computerized Medical Imaging and Graphics*, and *CVPR*).
 
 ---
 
-## 1. Eliminating the "AI Flowchart Look"
+## 1. Eliminating Both the "AI Flowchart Look" and "Cartoon Sticker Clutter"
 
-| Anti-Pattern ("AI Flowchart Look") | Top-Venue Deep Learning Visual Grammar |
+| Anti-Pattern | Top-Venue Deep Learning Visual Grammar |
 |---|---|
-| Wall-to-wall rectangular text cards filled with prose sentences | **Visual primitives carry the meaning**: trapezoid encoders, 3D isometric feature cuboids, `8×8` or `3×3` matrix tiles, operator circles (`⊕, ⊗, ©`), and inline miniature density curves |
-| Writing words like `"Learnable module"` or `"Frozen weights"` inside every block, OR plastering cartoon flame/snowflake stickers everywhere | **Structural Stage Partitioning & Line Styles**: separate training (`Stage I`) from frozen evaluation (`Stage II`) via distinct pastel zones and solid vs dashed pathways, keeping modules free of decorative cartoon badges |
-| Flat single-level box soup with no hierarchy | **Two-Stage Macro Partitioning**: e.g., `Stage I` (white/warm-ivory dashed frame) $\to$ wide hollow/tinted `block_arrow` $\to$ `Stage II` (soft ice-blue `#F2F6FC` frame) |
-| Explaining internal module equations in bullet text | **Diverging Dashed Zoom-Cone Callout (`zoom_cone`)**: compact module block in the main dataflow projects via two dashed frustum lines into a pastel warm-cream (`#FFFDF4`) or mint (`#F0FDF4`) internal circuit sub-panel |
-| Text-only threshold / loss descriptions | **Inline Mechanism Mini-Plots (`density_curve`)**: smooth overlapping translucent Gaussian distributions with vertical dashed threshold lines ($\lambda, \tau_{\mathrm{sil}}, \tau_{\mathrm{act}}$) or colored token strips |
-| Placeholder synthetic brain/natural icons | **Real Extracted Data Assets**: real multi-modality 3D MRI stacks (`T1, T1ce, T2, FLAIR`), real segmentation mask overlays extruded as 3D cubes (`placed_image(..., extrude_3d=True)`), and real matrix heatmaps |
+| Wall-to-wall rectangular text cards filled with prose sentences | **Visual primitives carry the meaning**: multi-scale 3D feature pyramids (pure vector cuboids or seamless text-free 3D glass studio renders), pure-vector operator circles (`⊕, ⊗, ©`), topological set polygons, and inline miniature density curves |
+| Cartoon stickers such as `🔥` flame or `❄️` snowflake icons | **Zero cartoon stickers**: never draw decorative flame or snowflake badges; indicate frozen vs. trainable modules cleanly via concise typographic sub-headers (`"Frozen 3D Backbones"`), solid vs. dashed frames, or restrained slate/accent fills |
+| Flat single-level box soup with no hierarchy | **Two-Stage Macro Partitioning**: `Stage I` (white dashed frame) $\to$ wide tinted `block_arrow` $\to$ `Stage II` (soft ice-blue `#F2F6FC` frame) |
+| Explaining internal module equations in bullet text | **Diverging Dashed Zoom-Cone Callout (`zoom_cone`)**: compact module card in the main dataflow projects via two dashed frustum lines into a warm-cream (`#FFFDF4`) or soft-mint (`#F0FDF4`) internal sub-panel (route white halo pills on `04_Arrows` so zoom-cone lines never cross text!) |
+| Text-only threshold / loss descriptions | **Inline Mechanism Mini-Plots (`density_curve`)**: smooth overlapping translucent Gaussian distributions with vertical dashed threshold lines ($\delta = 0$, $\delta = 0.50$) and visual denominator/volume ratio bars |
+| Placeholder synthetic brain/natural icons on clinical plots | **Real Extracted Data + Optional Text-Free 3D Studio Modules**: use real multi-modality MRI/CT slices (`clean_radiology_crop.py` to `#0D131F`) for clinical/voxel audit plates, optionally paired in `Fig. 1` / `Graphical Abstract` with 100% text-free `#FFFFFF` 3D glass/anatomical studio modules cleaned via `clean_studio_module.py` |
 
 ---
 
 ## 2. Eight Compositional Building Blocks (Mapped to `AISceneBuilder`)
 
-1. **Macro Stage Zones (`Stage I` / `Stage II` or `(a) Adaptation` / `(b) Calibration`)**:
-   - Partition a `720 × 480..520 pt` double-column canvas into two asymmetric functional zones (e.g., `400 pt` left training/adaptation zone in `#FFFFFF` with dashed `#94A3B8` border + `296 pt` right inference/calibration zone in `#F2F6FC`).
-   - Connect stages across the boundary with `sc.block_arrow(...)` (wide hollow or pastel-filled block arrows).
+1. **Macro Stage Zones (`(a) Stage I` / `(b) Stage II`)**:
+   - Partition a `740–760 × 460–500 pt` double-column canvas into two asymmetric functional zones (e.g., `426 pt` left representation/partition zone in `#FFFFFF` with dashed `#94A3B8` border + `298 pt` right mechanism/calibration zone in `#F2F6FC`).
+   - Connect stages across the boundary with `sc.block_arrow(...)`.
 
-2. **Multi-Scale 3D Feature Pyramids Inside Trapezoid Envelopes**:
-   - Draw a subtle pastel `sc.trapezoid(...)` envelope behind a 4- or 5-stage `sc.cuboid_3d(...)` pyramid (`h` decreasing `54 -> 19 pt` while `w` increases `10 -> 18 pt` for encoders; mirrored `22 -> 46 pt` for decoders).
-   - Route multi-scale skip connections as orthogonal dashed polylines (`dash=[2.0, 1.5]`, `#94A3B8`) in dedicated horizontal lanes above/below the encoder so they never cross cuboids or text.
+2. **Multi-Scale 3D Feature Pyramids (Pure Vector or Hybrid 3D Glass Studio Module)**:
+   - *Pure Vector Mode*: Draw a subtle pastel `sc.trapezoid(...)` envelope behind a 4-stage `sc.cuboid_3d(...)` pyramid (`h` decreasing `56 -> 21 pt` while `w` increases `9 -> 14 pt`; mirrored for decoders).
+   - *Hybrid 3D Studio Mode*: Generate a 100% text-free white-background 3D acrylic-glass pyramid (`image-generator`), match exterior pixels to the exact panel background hex (`#FFFFFF` or `#F2F6FC`) via `clean_studio_module.py`, place with `border_color` matching the background hex, and overlay native Illustrator vector skip-connection polylines (`dash=[2.4, 1.6]`) and `©` (`op_node`) circles above the glass prisms.
 
-3. **Academic Restraint (Zero Decorative Cartoon Stamps)**:
-   - Avoid decorative cartoon stamps/stickers (such as flames, snowflakes, dark circular number badges, or redundant concatenation circles). Convey trainable vs frozen phases through `Stage I` vs `Stage II` spatial grouping and crisp line-style conventions (solid active vs dashed bypass vs dotted withheld test).
+3. **Restrained Academic State Styling (No `🔥` or `❄️` Stickers)**:
+   - Keep architecture diagrams clean and serious: encode frozen evaluation backbones or fixed reference compartments through crisp typographic pill captions (`"Frozen 3D Backbones"`, `"Fixed Ref non-core WT"`) and clean solid/dashed borders rather than flame or snowflake icons.
 
 4. **Diverging Zoom-Cone Callouts**:
-   - Keep the main dataflow uncluttered by representing complex bottleneck/fusion modules as a compact `65 × 42 pt` highlighted card, then call `sc.zoom_cone(p_src1, p_src2, p_dst1, p_dst2)` to expand into a lower or upper dashed sub-panel containing pastel inner sub-cards (`#FFFDF4` warm cream, `#F0FDF4` soft mint).
+   - Represent bottleneck/fusion modules as a compact highlighted card (`#FEF9C3`, border `#0066A2`), then call `sc.zoom_cone(p_src1, p_src2, p_dst1, p_dst2)` to expand into a lower warm-cream (`#FFFDF4`) dashed sub-panel. Place a white halo pill (`layer="04_Arrows"`) behind any nearby label so dashed projection lines never slice through text.
 
 5. **Pure-Vector Circuit Operator Nodes (`⊕`, `⊗`, `©`, `S`)**:
-   - Use `sc.op_node(cx, cy, kind="plus"|"xor"|"times"|"concat"|"sigmoid")` for element-wise addition, voxel XOR disagreement, matrix/cosine multiplication, channel concatenation, and gating.
+   - Use `sc.op_node(cx, cy, kind="plus"|"times"|"concat"|"sigmoid")` for logit fusion / additive sum, subspace cancellation / multiplication, skip concatenation, and gating.
 
 6. **Inline Distribution & Threshold Calibration Plots**:
-   - When a method separates regimes via a threshold, loss margin ($\mu_a - \mu_b$), or decision gate, draw an inline mini-axes card with 2–3 overlapping `sc.density_curve(...)` Gaussians and vertical dashed threshold lines.
+   - Draw an inline mini-axes card with overlapping `sc.density_curve(...)` Gaussians and vertical threshold gates alongside proportional volume/denominator bars.
 
 7. **Real Data Grounding**:
-   - Always extract real MRI/CT/endoscopy/remote-sensing slices (cleaning exterior uniform padding to `#0D131F` via `clean_radiology_crop.py` for medical plates) and real numerical matrices/curves from verified project outputs before building `.jsx`.
+   - Quantitative charts (`Fig. 2`–`Fig. 4`) and qualitative clinical slice matrices (`Fig. 5`) MUST always be drawn 100% deterministically from real CSV outputs and real de-identified MRI/CT slices—never generated by diffusion/image models.
 
 8. **Unified Bottom Dashed Legend Bar**:
-   - Reserve a `24–26 pt` full-width dashed strip along the bottom (`y ≈ H - 32`) listing every icon (`🔥 Learnable`, `❄️ Frozen`, `⊗`, `⊕`, `©`, arrow styles) on a single baseline so the main canvas stays prose-free.
+   - Reserve a `24–27 pt` full-width dashed strip along the bottom (`#FAFCFF`) defining every operator circle (`⊕`, `⊗`, `©`), color swatch, and gate line once on a single horizontal baseline.
