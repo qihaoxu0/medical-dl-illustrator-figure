@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import subprocess
 import time
 import traceback
 from pathlib import Path
@@ -79,6 +80,7 @@ def main():
 
     pythoncom.CoInitialize()
     app = connect_illustrator(status_file)
+    jobs_in_session = 0
 
     while True:
         pythoncom.PumpWaitingMessages()
@@ -86,6 +88,23 @@ def main():
         for jf in jobs:
             res_file = Path(str(jf).replace(".job.json", ".done.json"))
             try:
+                if jobs_in_session >= 2:
+                    print("[CYCLE] Gracefully cycling Illustrator.Application after 2 jobs...", flush=True)
+                    try:
+                        app.Quit()
+                    except Exception:
+                        pass
+                    for _ in range(25):
+                        chk = subprocess.run(["tasklist", "/FI", "IMAGENAME eq Illustrator.exe"], capture_output=True, text=True)
+                        if "Illustrator.exe" not in chk.stdout:
+                            break
+                        time.sleep(0.5)
+                    else:
+                        subprocess.run(["taskkill", "/F", "/IM", "Illustrator.exe"], capture_output=True)
+                    time.sleep(2.5)
+                    app = connect_illustrator(status_file)
+                    jobs_in_session = 0
+
                 spec = json.loads(jf.read_text(encoding="utf-8"))
                 t0 = time.perf_counter()
                 jsx_code = Path(spec["jsx_file"]).read_text(encoding="utf-8") if "jsx_file" in spec else spec["jsx"]
@@ -93,15 +112,21 @@ def main():
                     out = str(app.DoJavaScript(jsx_code))
                 except pywintypes.com_error as ce:
                     if ce.hresult in RECOVERABLE_HRESULTS:
-                        print(f"[RECONNECT] COM fault ({ce.hresult}), waiting 3s and reconnecting...", flush=True)
-                        time.sleep(3.0)
+                        print(f"[RECONNECT] COM fault ({ce.hresult}), recycling Illustrator.exe and reconnecting...", flush=True)
+                        subprocess.run(["taskkill", "/F", "/IM", "Illustrator.exe"], capture_output=True)
+                        time.sleep(3.5)
                         app = connect_illustrator(status_file)
+                        jobs_in_session = 0
                         out = str(app.DoJavaScript(jsx_code))
                     else:
                         raise
+                jobs_in_session += 1
                 dt = time.perf_counter() - t0
                 res = {"ok": True, "result": out, "elapsed_sec": round(dt, 3)}
                 print(f"[JOB OK] {jf.name} in {dt:.3f}s -> {out[:160]}", flush=True)
+                for _ in range(10):
+                    pythoncom.PumpWaitingMessages()
+                    time.sleep(0.1)
             except Exception as exc:
                 res = {"ok": False, "error": str(exc), "tb": traceback.format_exc()}
                 print(f"[JOB ERR] {jf.name} -> {exc}", flush=True)
