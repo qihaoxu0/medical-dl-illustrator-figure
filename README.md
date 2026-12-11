@@ -2,7 +2,7 @@
 
 直接驱动本机桌面版 **Adobe Illustrator**（通过 Python + Windows COM + ExtendScript `.jsx`），自动设计、生成并逐像素视觉审计达到顶刊出版标准的 **深度学习 / 医学图像分析 / 视觉语言模型 / 遥感模型框架图** 与 **多面板定量实验图**，一次导出 **100% 原生分层可编辑 `.ai` 原稿 + 矢量 `.pdf` + 高清 `.png` 预览**。
 
-彻底告别“满屏矩形文字框堆砌的 AI 流程图感”：以 **双阶段分区（`Stage I / Stage II`）**、**🔥可学习 / ❄️冻结矢量徽章**、**梯形包络 + 3D 等轴特征金字塔**、**虚线放大投影锥内嵌子电路**、**`⊕ / ⊗ / ©` 纯矢量算子节点**、**真实多模态切片 3D 立方体与矩阵热力图**、**内联阈值密度分布小图** 及 **底部统一图例栏** 构建零废话视觉叙事。
+彻底告别“满屏矩形文字框堆砌的 AI 流程图感”与“火苗/雪花等花哨卡通贴纸印记”：以 **双阶段分区（`Stage I / Stage II`）**、**梯形包络 + 3D 等轴特征金字塔**、**虚线放大投影锥内嵌子电路**、**真实多模态切片 3D 立方体与矩阵热力图**、**内联阈值密度分布小图** 及 **底部清爽路径图例栏** 构建克制严谨的顶刊视觉叙事。
 
 ---
 
@@ -63,7 +63,7 @@ git clone https://github.com/qihaoxu0/medical-dl-illustrator-figure.git "$env:US
 
 其他常用指令：
 
-- “现在的图一全是文字框、AI 感太重，请用 `medical-dl-illustrator-figure` 按 `Stage I / Stage II` + 🔥/❄️ 徽章 + 虚线放大锥子面板风格在本地 Illustrator 里重画。”
+- “现在的图一全是文字框、AI 感太重，请用 `medical-dl-illustrator-figure` 按 `Stage I / Stage II` + 虚线放大锥子面板风格在本地 Illustrator 里重画，不要加火苗雪花等装饰印记。”
 - “用本地 Adobe Illustrator 把消融实验森林图、边界离群点轴位 MRI 解剖图和训练动力学双轴曲线画成投稿级 `.ai + .pdf + .png`。”
 
 ---
@@ -74,7 +74,7 @@ git clone https://github.com/qihaoxu0/medical-dl-illustrator-figure.git "$env:US
 - `scripts/`
   - `ai_com_daemon.py`：持久化自愈 Windows COM 守护进程（自动重连与单例锁退避重试）。
   - `ai_submit.py`：`.jsx` 渲染任务队列提交工具（支持 CLI 与 Python 导入）。
-  - `ai_jsx_lib.py`：`AISceneBuilder` 核心矢量原语库（`cuboid_3d`、`trapezoid`、`flame_icon`、`snowflake_icon`、`op_node`、`block_arrow`、`zoom_cone`、`density_curve`、`placed_image`、`rich_text`、`arrow`、`marker`）。
+  - `ai_jsx_lib.py`：`AISceneBuilder` 核心矢量原语库（`cuboid_3d`、`trapezoid`、`op_node`、`block_arrow`、`zoom_cone`、`density_curve`、`placed_image`、`rich_text`、`arrow`、`marker`）。
   - `clean_radiology_crop.py`：放射学切片外部背景深色化与 `1:1` 居中裁剪工具。
   - `clean_3d_icon_asset.py`：无字 3D 局部立体视觉资产四连通抗锯齿去底与 Illustrator 卡片底色无缝融合工具。
 - `references/`

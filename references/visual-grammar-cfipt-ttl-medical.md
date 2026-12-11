@@ -9,7 +9,7 @@ This reference distills the visual composition rules from canonical top-venue de
 | Anti-Pattern ("AI Flowchart Look") | Top-Venue Deep Learning Visual Grammar |
 |---|---|
 | Wall-to-wall rectangular text cards filled with prose sentences | **Visual primitives carry the meaning**: trapezoid encoders, 3D isometric feature cuboids, `8×8` or `3×3` matrix tiles, operator circles (`⊕, ⊗, ©`), and inline miniature density curves |
-| Writing words like `"Learnable module"` or `"Frozen weights"` inside every block | **🔥 Flame badge (`flame_icon`)** on the corner of learnable modules vs **❄️ Snowflake badge (`snowflake_icon`)** on frozen modules, explained once in a bottom legend strip |
+| Writing words like `"Learnable module"` or `"Frozen weights"` inside every block, OR plastering cartoon flame/snowflake stickers everywhere | **Structural Stage Partitioning & Line Styles**: separate training (`Stage I`) from frozen evaluation (`Stage II`) via distinct pastel zones and solid vs dashed pathways, keeping modules free of decorative cartoon badges |
 | Flat single-level box soup with no hierarchy | **Two-Stage Macro Partitioning**: e.g., `Stage I` (white/warm-ivory dashed frame) $\to$ wide hollow/tinted `block_arrow` $\to$ `Stage II` (soft ice-blue `#F2F6FC` frame) |
 | Explaining internal module equations in bullet text | **Diverging Dashed Zoom-Cone Callout (`zoom_cone`)**: compact module block in the main dataflow projects via two dashed frustum lines into a pastel warm-cream (`#FFFDF4`) or mint (`#F0FDF4`) internal circuit sub-panel |
 | Text-only threshold / loss descriptions | **Inline Mechanism Mini-Plots (`density_curve`)**: smooth overlapping translucent Gaussian distributions with vertical dashed threshold lines ($\lambda, \tau_{\mathrm{sil}}, \tau_{\mathrm{act}}$) or colored token strips |
@@ -27,9 +27,8 @@ This reference distills the visual composition rules from canonical top-venue de
    - Draw a subtle pastel `sc.trapezoid(...)` envelope behind a 4- or 5-stage `sc.cuboid_3d(...)` pyramid (`h` decreasing `54 -> 19 pt` while `w` increases `10 -> 18 pt` for encoders; mirrored `22 -> 46 pt` for decoders).
    - Route multi-scale skip connections as orthogonal dashed polylines (`dash=[2.0, 1.5]`, `#94A3B8`) in dedicated horizontal lanes above/below the encoder so they never cross cuboids or text.
 
-3. **🔥 Learnable vs ❄️ Frozen Corner Badges**:
-   - Place `sc.flame_icon(cx, cy, scale=0.78)` on the upper corner of trainable backbones, adapters, prompts, or bottleneck operators.
-   - Place `sc.snowflake_icon(cx, cy, scale=0.75)` on frozen foundation encoders, baseline arms, or test-time frozen checkpoints.
+3. **Academic Restraint (Zero Decorative Cartoon Stamps)**:
+   - Avoid decorative cartoon stamps/stickers (such as flames, snowflakes, dark circular number badges, or redundant concatenation circles). Convey trainable vs frozen phases through `Stage I` vs `Stage II` spatial grouping and crisp line-style conventions (solid active vs dashed bypass vs dotted withheld test).
 
 4. **Diverging Zoom-Cone Callouts**:
    - Keep the main dataflow uncluttered by representing complex bottleneck/fusion modules as a compact `65 × 42 pt` highlighted card, then call `sc.zoom_cone(p_src1, p_src2, p_dst1, p_dst2)` to expand into a lower or upper dashed sub-panel containing pastel inner sub-cards (`#FFFDF4` warm cream, `#F0FDF4` soft mint).
